@@ -1,0 +1,18 @@
+{
+  "name": "web-mdp",
+  "private": true,
+  "engines": {
+    "node": ">=20 <23"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm -w backend run dev",
+    "dev:frontend": "npm -w frontend run dev",
+    "build": "npm -w backend run build && npm -w frontend run build",
+    "typecheck": "npm -w backend run typecheck && npm -w frontend run typecheck"
+  }
+}
+

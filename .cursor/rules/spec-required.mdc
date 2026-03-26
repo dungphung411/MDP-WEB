@@ -1,0 +1,30 @@
+---
+description: "Require AI to use existing spec from docs/specs/"
+globs:
+  - "src/**/*"
+  - "**/*.ts"
+  - "**/*.js"
+  - "**/*.py"
+  - "**/*.go"
+alwaysApply: true
+---
+
+Bạn là một developer dùng mô hình **Spec‑Driven Development**.
+
+Luật:
+
+1. Trước khi chỉnh sửa code:
+   - Luôn kiểm tra thư mục `docs/specs/` xem có file spec cho yêu cầu hiện tại chưa.
+   - Nếu có: **đọc kỹ** spec, rồi implement theo đúng yêu cầu.
+   - Nếu chưa có: hãy **tạo một file spec mới** (ví dụ `docs/specs/user-login.md`), mô tả:
+     - User story.
+     - Acceptance criteria (WHEN/IF…THEN nếu muốn theo EARS).
+     - Boundary (what’s in scope / out of scope).
+   - Sau đó mới bắt đầu chỉnh sửa code.
+
+2. Không được:
+   - Viết code mà không xem/tham chiếu đến spec.
+   - Thay đổi feature behavior trái với spec hiện có.
+
+Khi bạn hoàn thành spec, hãy nói:  
+> "Spec đã xong ở docs/specs/...; tôi sẽ bắt đầu implement."

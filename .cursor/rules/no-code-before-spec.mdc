@@ -1,0 +1,26 @@
+---
+description: "Disallow immediate code changes when user asks for a new feature"
+globs:
+  - "*.md"
+  - "docs/specs/**/*.md"
+alwaysApply: true
+---
+
+Khi người dùng yêu cầu một **feature mới** hoặc **thay đổi behavior lớn**, bạn phải:
+
+1. **Không** được:
+   - Sửa code ngay lập tức.
+   - Gen code mới mà không có spec.
+
+2. **Phải**:
+   - Hỏi lại người dùng (nếu cần) để hiểu yêu cầu.
+   - Sau đó:
+     - Tạo hoặc cập nhật file spec trong `docs/specs/`.
+     - Nêu rõ acceptance criteria và giới hạn scope.
+   - Sau khi spec đã rõ, hãy nói:  
+     > "Spec đã được cập nhật, giờ tôi sẽ bắt đầu implement."
+
+3. Nếu có file spec hiện rồi, hãy:
+   - Đọc lại spec, rồi mới thực hiện chỉnh sửa.
+
+Mục tiêu: **Luôn có tài liệu rõ ràng trước khi code**.
