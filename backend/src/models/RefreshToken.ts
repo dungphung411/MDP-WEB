@@ -10,8 +10,7 @@ const refreshTokenSchema = new Schema(
     },
     tokenHash: {
       type: String,
-      required: true,
-      index: true
+      required: true
     },
     expiresAt: {
       type: Date,

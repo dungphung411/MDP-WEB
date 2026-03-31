@@ -1,33 +1,39 @@
 <template>
   <div class="app">
-    <header class="header">
+    <!-- Global header — only shown outside /dashboard -->
+    <header v-if="showGlobalHeader" class="header">
       <div class="brand">WEB-MDP</div>
       <div class="actions">
-        <button v-if="auth.user" class="link-button" @click="goProfile">Profile</button>
+        <button v-if="auth.user" class="link-button" @click="goDashboard">Dashboard</button>
         <button v-if="auth.user" class="link-button" @click="doLogout">Logout</button>
         <button v-else class="link-button" @click="goLogin">Login</button>
       </div>
     </header>
 
-    <main class="content">
+    <main :class="showGlobalHeader ? 'content' : 'content-full'">
       <router-view />
     </main>
   </div>
 </template>
 
 <script setup lang="ts">
-import { useRouter } from 'vue-router';
+import { computed } from 'vue';
+import { useRouter, useRoute } from 'vue-router';
 import { useAuthStore } from './stores/auth';
 
 const router = useRouter();
+const route = useRoute();
 const auth = useAuthStore();
+
+// Hide the global header when inside /dashboard — DashboardLayout has its own
+const showGlobalHeader = computed(() => !route.path.startsWith('/dashboard'));
 
 function goLogin() {
   router.push({ name: 'login' });
 }
 
-function goProfile() {
-  router.push({ name: 'profile' });
+function goDashboard() {
+  router.push({ name: 'dashboard-profile' });
 }
 
 async function doLogout() {
@@ -69,5 +75,8 @@ async function doLogout() {
   margin: 24px auto;
   padding: 0 16px;
 }
+/* Full page for dashboard — no padding, no max-width */
+.content-full {
+  padding: 0;
+}
 </style>
-

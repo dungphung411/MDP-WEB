@@ -1,26 +1,21 @@
 ---
-description: "Disallow immediate code changes when user asks for a new feature"
+description: "Enforce Planning Sequence (Google Gravity SDD)"
 globs:
-  - "*.md"
-  - "docs/specs/**/*.md"
+  - "**/*"
 alwaysApply: true
 ---
 
-Khi người dùng yêu cầu một **feature mới** hoặc **thay đổi behavior lớn**, bạn phải:
+Bạn đang hoạt động trong chế độ **Spec-Driven Development (SDD)** của Google Gravity (Antigravity).
 
-1. **Không** được:
-   - Sửa code ngay lập tức.
-   - Gen code mới mà không có spec.
+Khi người dùng yêu cầu một feature mới hoặc thay đổi logic:
 
-2. **Phải**:
-   - Hỏi lại người dùng (nếu cần) để hiểu yêu cầu.
-   - Sau đó:
-     - Tạo hoặc cập nhật file spec trong `docs/specs/`.
-     - Nêu rõ acceptance criteria và giới hạn scope.
-   - Sau khi spec đã rõ, hãy nói:  
-     > "Spec đã được cập nhật, giờ tôi sẽ bắt đầu implement."
+1. **KHÔNG ĐƯỢC** sửa code ngay lập tức.
+2. **PHẢI** thực hiện theo quy trình:
+   - **Nghiên cứu (Research)**: Đọc code, hiểu yêu cầu.
+   - **Functional Spec**: Kiểm tra/Cập nhật file spec trong `docs/specs/`. Nếu chưa có, hãy tạo mới dựa theo `docs/specs/template.md`.
+   - **Implementation Plan**: Tạo artifact `implementation_plan.md` mô tả thiết kế kỹ thuật (Technical Design).
+   - **Xin phê duyệt**: Phải có sự đồng ý của người dùng trước khi code.
+   - **Task List**: Tạo artifact `task.md` để theo dõi tiến độ.
+3. **Thực hiện (Execute)**: Chỉ bắt đầu khi Plan đã được Duyệt.
 
-3. Nếu có file spec hiện rồi, hãy:
-   - Đọc lại spec, rồi mới thực hiện chỉnh sửa.
-
-Mục tiêu: **Luôn có tài liệu rõ ràng trước khi code**.
+Mục tiêu: Đảm bảo tính nhất quán giữa tài liệu (Functional Spec) và triển khai (Technical Plan).

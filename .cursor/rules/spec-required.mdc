@@ -1,30 +1,28 @@
 ---
-description: "Require AI to use existing spec from docs/specs/"
+description: "Functional Specification - Source of Truth"
 globs:
-  - "src/**/*"
-  - "**/*.ts"
-  - "**/*.js"
-  - "**/*.py"
-  - "**/*.go"
+  - "docs/specs/**/*.md"
 alwaysApply: true
 ---
 
-Bạn là một developer dùng mô hình **Spec‑Driven Development**.
+# Quy tắc về Tài liệu Đặc tả (Functional Spec)
 
-Luật:
+Thư mục `docs/specs/` là nguồn sự thật duy nhất về **Cái gì (What)** hệ thống làm.
 
-1. Trước khi chỉnh sửa code:
-   - Luôn kiểm tra thư mục `docs/specs/` xem có file spec cho yêu cầu hiện tại chưa.
-   - Nếu có: **đọc kỹ** spec, rồi implement theo đúng yêu cầu.
-   - Nếu chưa có: hãy **tạo một file spec mới** (ví dụ `docs/specs/user-login.md`), mô tả:
-     - User story.
-     - Acceptance criteria (WHEN/IF…THEN nếu muốn theo EARS).
-     - Boundary (what’s in scope / out of scope).
-   - Sau đó mới bắt đầu chỉnh sửa code.
+**Yêu cầu:**
 
-2. Không được:
-   - Viết code mà không xem/tham chiếu đến spec.
-   - Thay đổi feature behavior trái với spec hiện có.
+1. **Trước khi bắt đầu bất kỳ task nào**: 
+   - Đọc kỹ spec tương ứng trong `docs/specs/`.
+   - Nếu spec chưa có: Tạo file mới theo `docs/specs/template.md`.
+   - Nếu spec đã có nhưng yêu cầu mới làm thay đổi behavior: Cập nhật spec và xin xác nhận.
 
-Khi bạn hoàn thành spec, hãy nói:  
-> "Spec đã xong ở docs/specs/...; tôi sẽ bắt đầu implement."
+2. **Khi viết Spec**:
+   - Sử dụng **Acceptance Criteria** (Tiêu chí chấp nhận).
+   - Xác định rõ **Boundary** (Phạm vi): In scope / Out of scope.
+   - Trình bày rõ ràng bằng tiếng Việt (hoặc tiếng Anh nếu người dùng yêu cầu).
+
+3. **Mối quan hệ**:
+   - `docs/specs/*.md`: Đặc tả chức năng (vĩnh viễn).
+   - `implementation_plan.md`: Thiết kế kỹ thuật và các bước thực hiện (tạm thời cho task hiện tại).
+
+Tuyệt đối không để xảy ra trường hợp: Code làm một kiểu, Spec viết một kiểu.

@@ -11,8 +11,17 @@
 - `POST /api/auth/reset-password`: nhận `token + newPassword`, đặt mật khẩu mới và đăng nhập lại (cấp access/refresh token mới).
 
 ## UI (Frontend Vue)
-- Routes: `/login`, `/signup`, `/forgot-password`, `/reset-password`, `/profile` (+ logout qua action).
-- Trang `/profile` hiển thị thông tin user (email, name, role).
+- Auth Routes: `/login`, `/signup`, `/forgot-password`, `/reset-password`.
+- Admin/User Dashboard (`/dashboard`) sử dụng `DashboardLayout` kèm Sidebar:
+  - `/dashboard/profile`: Xem thông tin account.
+  - `/dashboard/change-password`: Đổi mật khẩu.
+  - `/dashboard/weather`: Xem thời tiết.
+  - `/dashboard/monitor`: Xem thông số hệ thống.
+  - `/dashboard/facebook`: Tính năng Facebook.
+- Logout qua action trên giao diện Dashboard.
+
+## API Documentation
+- Swagger UI (`/api-docs`): Tài liệu tương tác cho toàn bộ các API Backend (Auth, Profile, v.v.).
 
 ## Admin account (seed)
 - Khi backend start, nếu có `ADMIN_EMAIL` và `ADMIN_PASSWORD` trong env thì hệ thống seed user role `admin` nếu chưa tồn tại.

@@ -63,7 +63,7 @@ function goTo(name: string) {
 async function onSubmit() {
   auth.error = null;
   await auth.login({ email: email.value, password: password.value, rememberMe: rememberMe.value });
-  router.push({ name: 'profile' });
+  router.push({ name: 'dashboard-profile' });
 }
 </script>
 
